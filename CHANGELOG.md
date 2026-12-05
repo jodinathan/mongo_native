@@ -12,6 +12,8 @@
 - Own BSON codec with strict validation.
 - Build hook: prebuilt library from `hooks: user_defines`, the GitHub Release (checked by sha256)
   or a `cargo` build.
+- The macOS library is linked with `-headerpad_max_install_names`, so Flutter can rewrite its
+  install name to the app path.
 
 ## Publishing
 

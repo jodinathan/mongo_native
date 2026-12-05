@@ -65,6 +65,11 @@ jobs:
         run: |
           mkdir -p out
           cp "native/target/${{ matrix.target }}/release/${{ matrix.file }}" "out/${{ matrix.target }}-${{ matrix.file }}"
+      - name: The macOS library takes a long install name (Flutter rewrites it to the app path)
+        if: runner.os == 'macOS'
+        run: |
+          cp "out/${{ matrix.target }}-${{ matrix.file }}" "$RUNNER_TEMP/renamed.dylib"
+          install_name_tool -id "/$(printf 'a%.0s' $(seq 1 200))/${{ matrix.file }}" "$RUNNER_TEMP/renamed.dylib"
       - uses: actions/upload-artifact@v4
         with:
           name: release-${{ matrix.target }}
