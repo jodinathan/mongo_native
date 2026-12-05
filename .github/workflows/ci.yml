@@ -103,6 +103,11 @@ jobs:
         with:
           name: lib-${{ matrix.target }}
           path: prebuilt
+      - name: The macOS library takes a long install name (Flutter rewrites it to the app path)
+        if: runner.os == 'macOS'
+        run: |
+          cp "prebuilt/${{ matrix.file }}" "$RUNNER_TEMP/renamed.dylib"
+          install_name_tool -id "/$(printf 'a%.0s' $(seq 1 200))/${{ matrix.file }}" "$RUNNER_TEMP/renamed.dylib"
       - name: Point the build hook to the prebuilt library (CI checkout only)
         shell: bash
         run: |
